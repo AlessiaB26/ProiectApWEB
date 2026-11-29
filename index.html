@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>QUIZTRACK</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <H1>
+    QUIZTRACK
+ </H1>   
+ <P>
+    Aplicatie de invatare si monitorizare a progresului
+ </P>
+ <nav>
+ <button onclick="afiseaza('acasa')">acasa</button>
+<button onclick="afiseaza('chestionare')">chestionare</button>
+<button onclick="afiseaza('obiceiuri')">obiceiuri</button>
+<button onclick="afiseaza('calendar')">calendar</button>
+ </nav>
+<section id="acasa">
+    <h2>progresul meu </h2>
+    <p>serie curenta : <span id="serieCurenta">0</span> zile</p>
+    <p>cea mai lunga serie : <span id="SerieLunga">0</span> zile</p>
+    <p>chestionare rezolvate:<span id="rezolvate"> 0</span></p>
+    <p> punctaj total: <span id="punctaj"> 0</span></p>
+</section>
+<section id="chestionare" hidden>
+    <h2>Chestionare grila</h2>
+
+    <h3>Chestionar de contabilitate</h3>
+<p>Timp ramas:<span id="timp">30 </span>secunde</p>
+<button onclick="pornesteCronometru()">Incepe Testul</button>
+   
+<p>Care este formula rezultatului contabil?</p>
+
+    <button onclick="verifica(false)">
+        Active - Datorii
+    </button>
+
+    <button onclick="verifica(true)">
+        Venituri - Cheltuieli
+    </button>
+
+    <button onclick="verifica(false)">
+        Venituri + Cheltuieli
+    </button>
+
+    <p id="rezultat"></p>
+</section>
+
+<section id="obiceiuri" hidden>
+    <h2>obiceiuri</h2>
+    <p>Adauga un obicei nou</p>
+
+    <input type="text" id="obiceiNou" placeholder="Scrie un obicei">
+
+    <button onclick="adaugaObicei()">Adauga</button>
+
+    <ul id="listaObiceiuri"></ul>
+    <p>Obiceiuri indeplinite: <span id="indeplinite">0</span></p>
+</section>
+<section id="calendar" hidden>
+    <h2>calendar</h2>
+    <p>Data de astazi: <span id="dataAstazi"></span></p>
+    <p>Alege o data:</p>
+    <input type="date" id="dataSelectata">
+    <p>Zile active: <span id="zileActive"></span></p>
+</section>
+ <script src="script.js"></script>
+</BODY>
+</html>

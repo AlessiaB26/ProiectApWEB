@@ -1,0 +1,25 @@
+body {
+  background-color: lightyellow;
+  font-family: Arial, sans-serif;
+  margin: 30px;
+  color: #333333;
+}
+h1{color:aquamarine;
+text-align:center;}
+h2{color:burlywood}
+nav{background-color:lightblue;
+    padding: 15px;
+    border-radius: 10px;
+    text-align:center;
+}
+button{background-color:lightpink;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover{background-color:lightgreen;
+    color: black;
+}
