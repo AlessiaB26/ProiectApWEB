@@ -64,8 +64,11 @@
     <h2>calendar</h2>
     <p>Data de astazi: <span id="dataAstazi"></span></p>
     <p>Alege o data:</p>
-    <input type="date" id="dataSelectata">
+    <input type="date" id="dataSelectata" onchange="filtreazaCronologie()">
+    <button onclick="arataToateScorurile()">Toate</button>
     <p>Zile active: <span id="zileActive"></span></p>
+    <h3>Scoruri</h3>
+    <div id="cronologie"></div>
 </section>
  <script src="script.js"></script>
 </BODY>

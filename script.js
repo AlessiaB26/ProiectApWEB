@@ -43,19 +43,157 @@ function verifica(corect) {
     clearInterval(cronometru);
     testpornit = false;
 
-    rezolvate++;
-    document.getElementById("rezolvate").innerText = rezolvate;
+    let puncte = 0;
 
     if (corect == true) {
-        punctaj++;
-        document.getElementById("punctaj").textContent = punctaj;
+        puncte = 1;
         document.getElementById("rezultat").innerText = "Raspuns corect!";
     } else {
         document.getElementById("rezultat").innerText = "Raspuns gresit!";
     }
+
+    inregistreazaScor(chestionarCurent, puncte);
 }
 let indeplinite = 0;
 let zileActive = [];
+let cheieScoruri = "quiztrack_scoruri";
+
+let chestionarCurent = {
+    id: "contabilitate",
+    titlu: "Chestionar de contabilitate",
+    total: 1
+};
+
+function citesteScoruri() {
+    let text = localStorage.getItem(cheieScoruri);
+
+    if (!text) {
+        return [];
+    }
+
+    try {
+        let lista = JSON.parse(text);
+
+        if (!Array.isArray(lista)) {
+            return [];
+        }
+
+        return lista;
+    } catch (eroare) {
+        return [];
+    }
+}
+
+function salveazaScoruri(lista) {
+    localStorage.setItem(cheieScoruri, JSON.stringify(lista));
+}
+
+function inregistreazaScor(chestionar, puncte) {
+    let lista = citesteScoruri();
+
+    lista.push({
+        id: String(Date.now()),
+        chestionarId: chestionar.id,
+        titlu: chestionar.titlu,
+        scor: puncte,
+        total: chestionar.total,
+        data: new Date().toISOString()
+    });
+
+    salveazaScoruri(lista);
+    actualizeazaContoare();
+    deseneazaCronologie();
+}
+
+function actualizeazaContoare() {
+    let lista = citesteScoruri();
+
+    rezolvate = lista.length;
+    punctaj = 0;
+
+    for (let item of lista) {
+        punctaj = punctaj + item.scor;
+    }
+
+    document.getElementById("rezolvate").innerText = rezolvate;
+    document.getElementById("punctaj").textContent = punctaj;
+}
+
+function ziDinData(iso) {
+    let data = new Date(iso);
+    let luna = String(data.getMonth() + 1).padStart(2, "0");
+    let zi = String(data.getDate()).padStart(2, "0");
+
+    return data.getFullYear() + "-" + luna + "-" + zi;
+}
+
+function deseneazaCronologie() {
+    let container = document.getElementById("cronologie");
+    let filtru = document.getElementById("dataSelectata").value;
+    let lista = citesteScoruri();
+
+    lista.sort(function (a, b) {
+        return new Date(b.data) - new Date(a.data);
+    });
+
+    if (filtru != "") {
+        lista = lista.filter(function (item) {
+            return ziDinData(item.data) == filtru;
+        });
+    }
+
+    container.innerHTML = "";
+
+    if (lista.length == 0) {
+        let gol = document.createElement("p");
+        gol.className = "cronologie-gol";
+
+        if (filtru != "") {
+            gol.textContent = "Niciun scor in aceasta zi";
+        } else {
+            gol.textContent = "Niciun scor inregistrat";
+        }
+
+        container.appendChild(gol);
+        return;
+    }
+
+    let linie = document.createElement("ol");
+    linie.className = "cronologie-lista";
+
+    for (let item of lista) {
+        let rand = document.createElement("li");
+        rand.className = "cronologie-item";
+
+        let cand = document.createElement("p");
+        cand.className = "cronologie-data";
+        cand.textContent = new Date(item.data).toLocaleString("ro-RO");
+
+        let titlu = document.createElement("p");
+        titlu.className = "cronologie-titlu";
+        titlu.textContent = item.titlu;
+
+        let scor = document.createElement("p");
+        scor.className = "cronologie-scor";
+        scor.textContent = "Scor: " + item.scor + " / " + item.total;
+
+        rand.appendChild(cand);
+        rand.appendChild(titlu);
+        rand.appendChild(scor);
+        linie.appendChild(rand);
+    }
+
+    container.appendChild(linie);
+}
+
+function filtreazaCronologie() {
+    deseneazaCronologie();
+}
+
+function arataToateScorurile() {
+    document.getElementById("dataSelectata").value = "";
+    deseneazaCronologie();
+}
 
 function adaugaObicei() {
     let obicei = document.getElementById("obiceiNou").value;
@@ -107,6 +245,9 @@ let astazi = new Date();
 
 document.getElementById("dataAstazi").textContent =
     astazi.toLocaleDateString("ro-RO");
+
+actualizeazaContoare();
+deseneazaCronologie();
 
 function calculeazaSerie() {
     let serie = 0;
