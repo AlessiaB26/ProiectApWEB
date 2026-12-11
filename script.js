@@ -336,11 +336,13 @@ function alegeChestionar(categorie) {
         "Chestionar de " + categorie;
 
     afiseazaIntrebare();
-    document.getElementById("butonStart").disabled = false; 
 }
+
 function afiseazaIntrebare() {
 
     let intrebare = chestionare[chestionarCurent][intrebareCurenta];
+
+    document.getElementById("butonStart").disabled = false;
 
     document.getElementById("numarIntrebare").textContent =
         intrebareCurenta + 1;
@@ -384,10 +386,8 @@ function urmatoareaIntrebare() {
 
         finalizeazaTest();
     }
-salveazaRezultat();
-actualizeazaClasament();
-
 }
+
 function finalizeazaTest() {
 
     clearInterval(cronometru);
@@ -415,6 +415,7 @@ function finalizeazaTest() {
     document.getElementById("butonUrmator").hidden = true;
 document.getElementById("butonStart").disabled = true; 
     salveazaRezultat();
+    actualizeazaClasament();
 }
 function actualizeazaClasament() {
 
