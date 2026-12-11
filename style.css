@@ -1,64 +1,170 @@
-body {
-  background-color: lightyellow;
-  font-family: Arial, sans-serif;
-  margin: 30px;
-  color: #333333;
+* {
+    box-sizing: border-box;
 }
-h1{color:aquamarine;
-text-align:center;}
-h2{color:burlywood}
-nav{background-color:lightblue;
+
+body {
+    background-color: lightyellow;
+    font-family: Arial, sans-serif;
+    margin: 30px;
+    color: #333333;
+}
+
+h1 {
+    color: #287d69;
+    text-align: center;
+}
+
+h2 {
+    color: #946638;
+}
+
+body > p {
+    text-align: center;
+}
+
+nav {
+    background-color: lightblue;
     padding: 15px;
     border-radius: 10px;
-    text-align:center;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
-button{background-color:lightpink;
-    color: white;
+
+button {
+    background-color: lightpink;
+    color: #333333;
     border: none;
     padding: 12px 20px;
     margin: 5px;
     border-radius: 5px;
     cursor: pointer;
 }
-button:hover{background-color:lightgreen;
+
+button:hover {
+    background-color: lightgreen;
     color: black;
 }
-.cronologie-lista {
-  list-style: none;
-  margin: 20px 0 0;
-  padding: 0 0 0 28px;
-  border-left: 3px solid lightblue;
+
+button:disabled {
+    background-color: lightgray;
+    cursor: not-allowed;
 }
-.cronologie-item {
-  position: relative;
-  margin: 0 0 18px;
-  padding: 10px 14px;
-  background: white;
-  border-radius: 8px;
+
+section {
+    background-color: white;
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px #00000015;
 }
-.cronologie-item::before {
-  content: "";
-  position: absolute;
-  left: -38px;
-  top: 16px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: lightpink;
-  border: 2px solid white;
+
+[hidden] {
+    display: none !important;
 }
-.cronologie-data {
-  margin: 0 0 4px;
-  font-size: 0.9rem;
-  color: #666666;
+form {
+    max-width: 400px;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
-.cronologie-titlu {
-  margin: 0 0 4px;
-  font-weight: bold;
+
+label {
+    font-weight: bold;
+    color: #333333;
 }
-.cronologie-scor {
-  margin: 0;
+
+input {
+    padding: 12px;
+    border: 1px solid lightblue;
+    border-radius: 6px;
+    font-size: 15px;
+    max-width: 100%;
 }
-.cronologie-gol {
-  margin-top: 16px;
+
+input:focus {
+    outline: 2px solid lightblue;
+}
+
+form button {
+    margin-top: 10px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #dddddd;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: lightblue;
+    color: #333333;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #fff8f8;
+}
+
+tbody tr:hover {
+    background-color: lightyellow;
+}
+@media screen and (max-width: 600px) {
+
+    body {
+        margin: 10px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    nav button {
+        width: 100%;
+        margin: 0;
+    }
+
+    section {
+        padding: 15px;
+        margin: 15px auto;
+        overflow-x: auto;
+    }
+
+    form {
+        width: 100%;
+    }
+
+    input {
+        width: 100%;
+    }
+
+    #varianteRaspuns button {
+        display: block;
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
 }
