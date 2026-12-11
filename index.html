@@ -2,6 +2,7 @@
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QUIZTRACK</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,63 +14,174 @@
     Aplicatie de invatare si monitorizare a progresului
  </P>
  <nav>
- <button onclick="afiseaza('acasa')">acasa</button>
-<button onclick="afiseaza('chestionare')">chestionare</button>
-<button onclick="afiseaza('obiceiuri')">obiceiuri</button>
-<button onclick="afiseaza('calendar')">calendar</button>
- </nav>
+    <button onclick="afiseaza('acasa')">Acasă</button>
+    <button onclick="afiseaza('chestionare')">Chestionare</button>
+    <button onclick="afiseaza('clasament')">Clasament</button>
+    <button onclick="afiseaza('calendar')">Istoric</button>
+    <button onclick="afiseaza('login')">Autentificare</button>
+    <button onclick="afiseaza('register')">Înregistrare</button>
+</nav>
 <section id="acasa">
-    <h2>progresul meu </h2>
-    <p>serie curenta : <span id="serieCurenta">0</span> zile</p>
-    <p>cea mai lunga serie : <span id="SerieLunga">0</span> zile</p>
-    <p>chestionare rezolvate:<span id="rezolvate"> 0</span></p>
-    <p> punctaj total: <span id="punctaj"> 0</span></p>
+    <h2>Progresul meu</h2>
+
+    <p>Chestionare rezolvate:
+        <span id="rezolvate">0</span>
+    </p>
+
+    <p>Punctaj total:
+        <span id="punctaj">0</span>
+    </p>
 </section>
 <section id="chestionare" hidden>
     <h2>Chestionare grila</h2>
 
-    <h3>Chestionar de contabilitate</h3>
-<p>Timp ramas:<span id="timp">30 </span>secunde</p>
-<button onclick="pornesteCronometru()">Incepe Testul</button>
-   
-<p>Care este formula rezultatului contabil?</p>
+    <p>Alege un chestionar:</p>
 
-    <button onclick="verifica(false)">
-        Active - Datorii
+    <button onclick="alegeChestionar('contabilitate')">
+        Contabilitate
     </button>
 
-    <button onclick="verifica(true)">
-        Venituri - Cheltuieli
+    <button onclick="alegeChestionar('fiscalitate')">
+        Fiscalitate
     </button>
 
-    <button onclick="verifica(false)">
-        Venituri + Cheltuieli
+    <button onclick="alegeChestionar('finante')">
+        Finante
     </button>
 
-    <p id="rezultat"></p>
-</section>
+    <div id="zonaTest" hidden>
 
-<section id="obiceiuri" hidden>
-    <h2>obiceiuri</h2>
-    <p>Adauga un obicei nou</p>
+        <h3 id="titluChestionar"></h3>
 
-    <input type="text" id="obiceiNou" placeholder="Scrie un obicei">
+        <p>Intrebarea:
+            <span id="numarIntrebare">1</span>
+        </p>
 
-    <button onclick="adaugaObicei()">Adauga</button>
+        <p>Timp ramas:
+            <span id="timp">30</span> secunde
+        </p>
 
-    <ul id="listaObiceiuri"></ul>
-    <p>Obiceiuri indeplinite: <span id="indeplinite">0</span></p>
+       <button id="butonStart" onclick="pornesteCronometru()">
+    Porneste cronometrul
+</button> 
+
+        <p id="intrebare"></p>
+
+        <div id="varianteRaspuns"></div>
+
+        <p id="rezultat"></p>
+
+        <button id="butonUrmator"
+                onclick="urmatoareaIntrebare()" hidden>
+            Urmatoarea intrebare
+        </button>
+
+    </div>
+</section> 
+<section id="clasament" hidden>
+    <h2>Clasament zilnic</h2>
+
+    <p>Compara scorul tau cu ceilalti utilizatori.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Loc</th>
+                <th>Utilizator</th>
+                <th>Punctaj</th>
+            </tr>
+        </thead>
+
+        <tbody id="listaClasament">
+        </tbody>
+    </table>
 </section>
 <section id="calendar" hidden>
-    <h2>calendar</h2>
+    <h2>Istoricul rezultatelor</h2>
+
     <p>Data de astazi: <span id="dataAstazi"></span></p>
-    <p>Alege o data:</p>
-    <input type="date" id="dataSelectata" onchange="filtreazaCronologie()">
-    <button onclick="arataToateScorurile()">Toate</button>
-    <p>Zile active: <span id="zileActive"></span></p>
-    <h3>Scoruri</h3>
-    <div id="cronologie"></div>
+
+    <label for="dataSelectata">Alege o data:</label>
+    <input type="date" id="dataSelectata">
+
+    <button onclick="filtreazaIstoric()">Cauta</button>
+    <button onclick="afiseazaIstoric()">Toate rezultatele</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Chestionar</th>
+                <th>Punctaj</th>
+                <th>Rezultat</th>
+            </tr>
+        </thead>
+
+        <tbody id="listaIstoric"></tbody>
+    </table>
+
+    <p id="mesajIstoric"></p>
+</section>
+<section id="login" hidden>
+    <h2>Autentificare</h2>
+
+    <p>Conecteaza-te la contul tau QUIZTRACK.</p>
+
+    <form id="formularLogin">
+
+        <label for="emailLogin">Email:</label>
+        <input type="email" id="emailLogin" required>
+
+        <label for="parolaLogin">Parola:</label>
+        <input type="password" id="parolaLogin" required>
+
+        <button type="submit">Conectare</button>
+
+    </form>
+
+    <p id="mesajLogin"></p>
+
+    <p>Nu ai un cont?</p>
+
+    <button onclick="afiseaza('register')">
+        Creeaza un cont
+    </button>
+</section>
+<section id="register" hidden>
+    <h2>Inregistrare</h2>
+
+    <p>Creeaza un cont QUIZTRACK.</p>
+
+    <form id="formularRegister">
+
+        <label for="numeRegister">Nume:</label>
+        <input type="text" id="numeRegister" required>
+
+        <label for="emailRegister">Email:</label>
+        <input type="email" id="emailRegister" required>
+
+        <label for="parolaRegister">Parola:</label>
+        <input type="password" id="parolaRegister"
+               minlength="8" required>
+
+        <label for="confirmareParola">Confirma parola:</label>
+        <input type="password" id="confirmareParola" required>
+
+        <button type="submit">Creeaza cont</button>
+
+    </form>
+
+    <p id="mesajRegister"></p>
+
+    <p>Ai deja un cont?</p>
+
+    <button onclick="afiseaza('login')">
+        Autentificare
+    </button>
 </section>
  <script src="script.js"></script>
 </BODY>
 </html>
+
+
+
