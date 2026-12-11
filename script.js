@@ -1,288 +1,428 @@
-
 function afiseaza(pagina) {
-    document.getElementById("acasa").hidden = true;
-    document.getElementById("chestionare").hidden = true;
-    document.getElementById("obiceiuri").hidden = true;
-    document.getElementById("calendar").hidden = true;
+    document.querySelectorAll("section").forEach(function (sectiune) {
+        sectiune.hidden = true;
+    });
 
     document.getElementById(pagina).hidden = false;
 }
+
 let timp = 30;
 let cronometru;
 let testpornit=false;
 let rezolvate=0;
 let punctaj=0;
-function pornesteCronometru() {
-    testpornit = true;
-    clearInterval(cronometru);
-    document.getElementById("rezultat").innerText = "";
-    timp = 30;
-    document.getElementById("timp").textContent = timp;
-
-    cronometru = setInterval(function () {
-        timp--;
-        document.getElementById("timp").textContent = timp;
-
-        if (timp <= 0) {
-            clearInterval(cronometru);
-            alert("Timpul a expirat!");
+let istoric = [];
+let chestionare = {
+    contabilitate: [
+        {
+            intrebare: "Care este formula rezultatului contabil?",
+            variante: [
+                "Active - Datorii",
+                "Venituri - Cheltuieli",
+                "Venituri + Cheltuieli"
+            ],
+            corect: 1
+        },
+        {
+            intrebare: "Ce reprezinta contul 5311?",
+            variante: [
+                "Casa in lei",
+                "Furnizori",
+                "Clienti"
+            ],
+            corect: 0
+        },
+        {
+            intrebare: "Care este contul de profit si pierdere?",
+            variante: [
+                "401",
+                "5121",
+                "121"
+            ],
+            corect: 2
         }
-    }, 1000);
-}
-function verifica(corect) {
-    if (testpornit == false) {
-        alert("Nu ai pornit testul!");
+    ],
+
+    fiscalitate: [
+        {
+            intrebare: "Care este cota standard a impozitului pe profit in Romania?",
+            variante: [
+                "10%",
+                "16%",
+                "5%"
+            ],
+            corect: 1
+        },
+        {
+            intrebare: "Ce inseamna TVA?",
+            variante: [
+                "Taxa pe valoarea adaugata",
+                "Taxa pe venit anual",
+                "Taxa pe vanzari externe"
+            ],
+            corect: 0
+        },
+        {
+            intrebare: "Care este cota generala a impozitului pe venit?",
+            variante: [
+                "16%",
+                "25%",
+                "10%"
+            ],
+            corect: 2
+        }
+    ],
+
+    finante: [
+        {
+            intrebare: "Care este formula capitalurilor proprii?",
+            variante: [
+                "Active - Datorii",
+                "Active + Datorii",
+                "Venituri - Cheltuieli"
+            ],
+            corect: 0
+        },
+        {
+            intrebare: "Ce reprezinta lichiditatea?",
+            variante: [
+                "Numarul de salariati",
+                "Capacitatea de plata a obligatiilor pe termen scurt",
+                "Valoarea vanzarilor"
+            ],
+            corect: 1
+        },
+        {
+            intrebare: "Care este formula profitului brut?",
+            variante: [
+                "Venituri + Cheltuieli",
+                "Active + Datorii",
+                "Venituri - Cheltuieli, inainte de impozitare"
+            ],
+            corect: 2
+        }
+    ]
+};
+let chestionarCurent = "";
+let intrebareCurenta = 0;
+let scorTest = 0; 
+function pornesteCronometru() {
+
+    if (testpornit == true) {
         return;
     }
 
+    testpornit = true;
+
+    document.getElementById("butonStart").disabled = true;
+
+    clearInterval(cronometru);
+
+    document.getElementById("rezultat").textContent = "";
+
+    timp = 30;
+
+    document.getElementById("timp").textContent = timp;
+
+    cronometru = setInterval(function () {
+
+        timp--;
+
+        document.getElementById("timp").textContent = timp;
+
+        if (timp <= 0) {
+
+            clearInterval(cronometru);
+
+            testpornit = false;
+
+            document.getElementById("rezultat").textContent =
+                "Timpul a expirat!";
+
+            document.querySelectorAll("#varianteRaspuns button")
+                .forEach(function(buton) {
+                    buton.disabled = true;
+                });
+
+            document.getElementById("butonUrmator").hidden = false;
+        }
+
+    }, 1000);
+}
+
+
+    function verifica(corect) {
+
     if (timp <= 0) {
-        alert("Timpul a expirat! Nu mai poti raspunde.");
+        alert("Timpul a expirat!");
+        return;
+    }
+
+    if (testpornit == false) {
+        alert("Nu ai pornit testul!");
         return;
     }
 
     clearInterval(cronometru);
     testpornit = false;
 
-    let puncte = 0;
-
     if (corect == true) {
-        puncte = 1;
-        document.getElementById("rezultat").innerText = "Raspuns corect!";
+        scorTest++;
+
+        document.getElementById("rezultat").textContent =
+            "Raspuns corect!";
     } else {
-        document.getElementById("rezultat").innerText = "Raspuns gresit!";
+        document.getElementById("rezultat").textContent =
+            "Raspuns gresit!";
     }
 
-    inregistreazaScor(chestionarCurent, puncte);
-}
-let indeplinite = 0;
-let zileActive = [];
-let cheieScoruri = "quiztrack_scoruri";
-
-let chestionarCurent = {
-    id: "contabilitate",
-    titlu: "Chestionar de contabilitate",
-    total: 1
-};
-
-function citesteScoruri() {
-    let text = localStorage.getItem(cheieScoruri);
-
-    if (!text) {
-        return [];
-    }
-
-    try {
-        let lista = JSON.parse(text);
-
-        if (!Array.isArray(lista)) {
-            return [];
-        }
-
-        return lista;
-    } catch (eroare) {
-        return [];
-    }
-}
-
-function salveazaScoruri(lista) {
-    localStorage.setItem(cheieScoruri, JSON.stringify(lista));
-}
-
-function inregistreazaScor(chestionar, puncte) {
-    let lista = citesteScoruri();
-
-    lista.push({
-        id: String(Date.now()),
-        chestionarId: chestionar.id,
-        titlu: chestionar.titlu,
-        scor: puncte,
-        total: chestionar.total,
-        data: new Date().toISOString()
-    });
-
-    salveazaScoruri(lista);
-    actualizeazaContoare();
-    deseneazaCronologie();
-}
-
-function actualizeazaContoare() {
-    let lista = citesteScoruri();
-
-    rezolvate = lista.length;
-    punctaj = 0;
-
-    for (let item of lista) {
-        punctaj = punctaj + item.scor;
-    }
-
-    document.getElementById("rezolvate").innerText = rezolvate;
-    document.getElementById("punctaj").textContent = punctaj;
-}
-
-function ziDinData(iso) {
-    let data = new Date(iso);
-    let luna = String(data.getMonth() + 1).padStart(2, "0");
-    let zi = String(data.getDate()).padStart(2, "0");
-
-    return data.getFullYear() + "-" + luna + "-" + zi;
-}
-
-function deseneazaCronologie() {
-    let container = document.getElementById("cronologie");
-    let filtru = document.getElementById("dataSelectata").value;
-    let lista = citesteScoruri();
-
-    lista.sort(function (a, b) {
-        return new Date(b.data) - new Date(a.data);
-    });
-
-    if (filtru != "") {
-        lista = lista.filter(function (item) {
-            return ziDinData(item.data) == filtru;
+    document.querySelectorAll("#varianteRaspuns button")
+        .forEach(function(buton) {
+            buton.disabled = true;
         });
-    }
 
-    container.innerHTML = "";
-
-    if (lista.length == 0) {
-        let gol = document.createElement("p");
-        gol.className = "cronologie-gol";
-
-        if (filtru != "") {
-            gol.textContent = "Niciun scor in aceasta zi";
-        } else {
-            gol.textContent = "Niciun scor inregistrat";
-        }
-
-        container.appendChild(gol);
-        return;
-    }
-
-    let linie = document.createElement("ol");
-    linie.className = "cronologie-lista";
-
-    for (let item of lista) {
-        let rand = document.createElement("li");
-        rand.className = "cronologie-item";
-
-        let cand = document.createElement("p");
-        cand.className = "cronologie-data";
-        cand.textContent = new Date(item.data).toLocaleString("ro-RO");
-
-        let titlu = document.createElement("p");
-        titlu.className = "cronologie-titlu";
-        titlu.textContent = item.titlu;
-
-        let scor = document.createElement("p");
-        scor.className = "cronologie-scor";
-        scor.textContent = "Scor: " + item.scor + " / " + item.total;
-
-        rand.appendChild(cand);
-        rand.appendChild(titlu);
-        rand.appendChild(scor);
-        linie.appendChild(rand);
-    }
-
-    container.appendChild(linie);
+    document.getElementById("butonUrmator").hidden = false;
 }
 
-function filtreazaCronologie() {
-    deseneazaCronologie();
-}
 
-function arataToateScorurile() {
-    document.getElementById("dataSelectata").value = "";
-    deseneazaCronologie();
-}
-
-function adaugaObicei() {
-    let obicei = document.getElementById("obiceiNou").value;
-
-    if (obicei.trim() == "") {
-        alert("Scrie un obicei!");
-        return;
-    }
-
-    let element = document.createElement("li");
-
-    let bifa = document.createElement("input");
-    bifa.type = "checkbox";
-
-    bifa.onchange = function () {
-        if (bifa.checked == true) {
-            indeplinite++;
-        } else {
-            indeplinite--;
-        }
-
-        document.getElementById("indeplinite").textContent = indeplinite;
-
-        let data = new Date().toLocaleDateString("ro-RO");
-
-        if (indeplinite > 0) {
-            if (!zileActive.includes(data)) {
-                zileActive.push(data);
-            }
-        } else {
-            zileActive = zileActive.filter(zi => zi !== data);
-        }
-
-        document.getElementById("zileActive").textContent =
-            zileActive.join(", ");
-
-        calculeazaSerie();
-        calculeazaSerieLunga();
-    };
-
-    element.appendChild(bifa);
-    element.appendChild(document.createTextNode(" " + obicei));
-
-    document.getElementById("listaObiceiuri").appendChild(element);
-    document.getElementById("obiceiNou").value = "";
-}
-
-let astazi = new Date();
-
+    
+let astazi = new Date();   
 document.getElementById("dataAstazi").textContent =
     astazi.toLocaleDateString("ro-RO");
+let clasament = [
+    { nume: "Eu", punctaj: 0 },
+    { nume: "Ana", punctaj: 5 },
+    { nume: "Alex", punctaj: 3 }
+];
 
-actualizeazaContoare();
-deseneazaCronologie();
+function afiseazaClasament() {
+    let lista = document.getElementById("listaClasament");
 
-function calculeazaSerie() {
-    let serie = 0;
-    let data = new Date();
+    lista.innerHTML = "";
 
-    if (!zileActive.includes(data.toLocaleDateString("ro-RO"))) {
-        data.setDate(data.getDate() - 1);
-    }
+    clasament.sort((a, b) => b.punctaj - a.punctaj);
 
-    while (zileActive.includes(data.toLocaleDateString("ro-RO"))) {
-        serie++;
-        data.setDate(data.getDate() - 1);
-    }
+    clasament.forEach(function (utilizator, index) {
+        let rand = document.createElement("tr");
 
-    document.getElementById("serieCurenta").textContent = serie;
+        rand.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${utilizator.nume}</td>
+            <td>${utilizator.punctaj}</td>
+        `;
+
+        lista.appendChild(rand);
+    });
 }
 
-function calculeazaSerieLunga() {
-    let maxim = 0;
+afiseazaClasament();
+document.getElementById("formularLogin").addEventListener("submit", function(event) {
 
-    for (let zi of zileActive) {
-        let parti = zi.split(".");
-        let data = new Date(parti[2], parti[1] - 1, parti[0]);
-        let serie = 0;
+    event.preventDefault();
 
-        while (zileActive.includes(data.toLocaleDateString("ro-RO"))) {
-            serie++;
-            data.setDate(data.getDate() - 1);
-        }
+    let email = document.getElementById("emailLogin").value.trim();
+    let parola = document.getElementById("parolaLogin").value;
 
-        if (serie > maxim) {
-            maxim = serie;
-        }
+    if (email == "" || parola == "") {
+        document.getElementById("mesajLogin").textContent =
+            "Completeaza toate campurile!";
+        return;
     }
 
-    document.getElementById("serieLunga").textContent = maxim;
+    document.getElementById("mesajLogin").textContent =
+        "Datele au fost completate!";
+});
+document.getElementById("formularRegister").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let nume = document.getElementById("numeRegister").value.trim();
+    let email = document.getElementById("emailRegister").value.trim();
+    let parola = document.getElementById("parolaRegister").value;
+    let confirmare = document.getElementById("confirmareParola").value;
+
+    let mesaj = document.getElementById("mesajRegister");
+
+    if (nume == "" || email == "" || parola == "" || confirmare == "") {
+        mesaj.textContent = "Completeaza toate campurile!";
+        return;
+    }
+
+    if (parola.length < 8) {
+        mesaj.textContent = "Parola trebuie sa aiba minimum 8 caractere!";
+        return;
+    }
+
+    if (parola !== confirmare) {
+        mesaj.textContent = "Parolele nu coincid!";
+        return;
+    }
+
+    mesaj.textContent = "Datele sunt valide!";
+});
+function salveazaRezultat() {
+
+    let astazi = new Date();
+
+    let totalIntrebari = chestionare[chestionarCurent].length;
+
+    let rezultat = {
+        data: astazi.toLocaleDateString("ro-RO"),
+        chestionar: chestionarCurent,
+        punctaj: scorTest,
+        total: totalIntrebari,
+        rezultat: "Finalizat"
+    };
+
+    istoric.push(rezultat);
+
+    afiseazaIstoric();
 }
 
+function afiseazaIstoric(rezultate = istoric) {
+
+    let lista = document.getElementById("listaIstoric");
+
+    lista.innerHTML = "";
+
+    document.getElementById("mesajIstoric").textContent =
+        rezultate.length === 0 ? "Nu exista rezultate." : "";
+
+    rezultate.forEach(function (element) {
+
+        let rand = document.createElement("tr");
+
+        rand.innerHTML = `
+            <td>${element.data}</td>
+            <td>${element.chestionar}</td>
+            <td>${element.punctaj}/${element.total}</td> 
+            <td>${element.rezultat}</td>
+        `;
+
+        lista.appendChild(rand);
+    });
+}
+function filtreazaIstoric() {
+
+    let data = document.getElementById("dataSelectata").value;
+
+    if (data == "") {
+        alert("Selecteaza o data!");
+        return;
+    }
+
+    let parti = data.split("-");
+
+    let dataFormatata =
+        parti[2] + "." + parti[1] + "." + parti[0];
+
+    let rezultateFiltrate = istoric.filter(function (element) {
+        return element.data === dataFormatata;
+    });
+    afiseazaIstoric(rezultateFiltrate);
+}
+afiseazaIstoric();
+function alegeChestionar(categorie) {
+    clearInterval(cronometru);
+
+    chestionarCurent = categorie;
+    intrebareCurenta = 0;
+    scorTest = 0;
+    testpornit = false;
+
+    document.getElementById("zonaTest").hidden = false;
+
+    document.getElementById("titluChestionar").textContent =
+        "Chestionar de " + categorie;
+
+    afiseazaIntrebare();
+    document.getElementById("butonStart").disabled = false; 
+}
+function afiseazaIntrebare() {
+
+    let intrebare = chestionare[chestionarCurent][intrebareCurenta];
+
+    document.getElementById("numarIntrebare").textContent =
+        intrebareCurenta + 1;
+
+    document.getElementById("intrebare").textContent =
+        intrebare.intrebare;
+
+    let variante = document.getElementById("varianteRaspuns");
+
+    variante.innerHTML = "";
+
+    intrebare.variante.forEach(function (raspuns, index) {
+
+        let buton = document.createElement("button");
+
+        buton.textContent = raspuns;
+
+        buton.onclick = function () {
+            verifica(index === intrebare.corect);
+        };
+
+        variante.appendChild(buton);
+    });
+
+    timp = 30;
+    testpornit = false;
+
+    document.getElementById("timp").textContent = timp;
+    document.getElementById("rezultat").textContent = "";
+    document.getElementById("butonUrmator").hidden = true;
+}
+function urmatoareaIntrebare() {
+
+    intrebareCurenta++;
+
+    if (intrebareCurenta < chestionare[chestionarCurent].length) {
+
+        afiseazaIntrebare();
+
+    } else {
+
+        finalizeazaTest();
+    }
+salveazaRezultat();
+actualizeazaClasament();
+
+}
+function finalizeazaTest() {
+
+    clearInterval(cronometru);
+    testpornit = false;
+
+    let totalIntrebari = chestionare[chestionarCurent].length;
+
+    rezolvate++;
+    punctaj += scorTest;
+
+    document.getElementById("rezolvate").textContent =
+        rezolvate;
+
+    document.getElementById("punctaj").textContent =
+        punctaj;
+
+    document.getElementById("intrebare").textContent =
+        "Chestionar finalizat!";
+
+    document.getElementById("varianteRaspuns").innerHTML = "";
+
+    document.getElementById("rezultat").textContent =
+        "Scor final: " + scorTest + "/" + totalIntrebari;
+
+    document.getElementById("butonUrmator").hidden = true;
+document.getElementById("butonStart").disabled = true; 
+    salveazaRezultat();
+}
+function actualizeazaClasament() {
+
+    let utilizator = clasament.find(function(element) {
+        return element.nume === "Eu";
+    });
+
+    utilizator.punctaj = punctaj;
+
+    afiseazaClasament();
+}
