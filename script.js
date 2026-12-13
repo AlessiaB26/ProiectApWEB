@@ -258,7 +258,36 @@ document.getElementById("formularRegister").addEventListener("submit", function(
         return;
     }
 
-    mesaj.textContent = "Datele sunt valide!";
+    mesaj.textContent = "Se creeaza contul...";
+
+    fetch("http://localhost:3001/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            nume: nume,
+            email: email,
+            parola: parola
+        })
+    })
+        .then(function (raspuns) {
+            return raspuns.json().then(function (date) {
+                return { ok: raspuns.ok, date: date };
+            });
+        })
+        .then(function (rezultat) {
+            if (!rezultat.ok) {
+                mesaj.textContent = rezultat.date.error || "Inregistrarea a esuat.";
+                return;
+            }
+
+            mesaj.textContent = rezultat.date.message || "Utilizator creat";
+            document.getElementById("formularRegister").reset();
+        })
+        .catch(function () {
+            mesaj.textContent = "Serverul nu raspunde. Porneste backend-ul cu npm start.";
+        });
 });
 function salveazaRezultat() {
 

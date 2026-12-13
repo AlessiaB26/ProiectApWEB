@@ -1,0 +1,14 @@
+{
+  "name": "quiztrack",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "register.js",
+  "scripts": {
+    "start": "node register.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "sqlite3": "^5.1.7"
+  }
+}
