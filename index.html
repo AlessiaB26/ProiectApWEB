@@ -18,11 +18,20 @@
     <button onclick="afiseaza('chestionare')">Chestionare</button>
     <button onclick="afiseaza('clasament')">Clasament</button>
     <button onclick="afiseaza('calendar')">Istoric</button>
-    <button onclick="afiseaza('login')">Autentificare</button>
-    <button onclick="afiseaza('register')">Înregistrare</button>
+    <button id="butonLoginNav" onclick="afiseaza('login')">
+    Autentificare
+    </button>
+    <button id="butonRegisterNav" onclick="afiseaza('register')">
+    Înregistrare
+    </button>
+    <button id="butonLogout" onclick="delogheaza()" hidden>
+    Deconectare
+    </button>
 </nav>
 <section id="acasa">
     <h2>Progresul meu</h2>
+
+    <p id="mesajUtilizator">Nu esti autentificat.</p>
 
     <p>Chestionare rezolvate:
         <span id="rezolvate">0</span>
@@ -76,6 +85,21 @@
             Urmatoarea intrebare
         </button>
 
+        <!-- ANALIZA RASPUNSURILOR -->
+        <div id="zonaRevizuire" hidden>
+
+        <h3>Analiza raspunsurilor</h3>
+
+        <p id="rezumatScor"></p>
+
+        <div id="listaRevizuire"></div>
+
+        <button type="button" onclick="alegeAltChestionar()">
+        Alege alt chestionar
+        </button>
+
+</div>
+
     </div>
 </section> 
 <section id="clasament" hidden>
@@ -110,7 +134,7 @@
     <table>
         <thead>
             <tr>
-                <th>Data</th>
+                <th>Data si ora finalizarii</th>
                 <th>Chestionar</th>
                 <th>Punctaj</th>
                 <th>Rezultat</th>
@@ -179,9 +203,6 @@
         Autentificare
     </button>
 </section>
- <script src="script.js"></script>
+ <script src="script.js?v=11"></script>
 </BODY>
 </html>
-
-
-
