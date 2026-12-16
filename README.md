@@ -86,6 +86,12 @@ Aplicatia contine sase sectiuni:
 - Realizarea formularelor;
 - Validarea datelor;
 - Testarea frontendului.
+- - Designul și stilizarea interfeței.
+- Șase categorii și 120 de întrebări.
+- Mascota interactivă Finny.
+- Temporizatorul dinamic.
+- Barele de progres.
+- Ecranul cu statisticile finale.
 
 ### Al doilea membru al echipei - Backend
 
