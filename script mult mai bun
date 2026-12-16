@@ -1,0 +1,1197 @@
+function afiseaza(pagina) {
+    document.querySelectorAll("section").forEach(function (sectiune) {
+        sectiune.hidden = true;
+    });
+
+    document.getElementById(pagina).hidden = false;
+}
+
+let timp = 120;
+let termenFinal = 0; 
+let cronometru;
+let testpornit=false;
+let rezolvate=0;
+let punctaj=0;
+let istoric = [];
+let chestionare = {
+   contabilitate: [
+    {
+        intrebare: "Care este formula rezultatului contabil?",
+        variante: [
+            "Active - Datorii",
+            "Venituri - Cheltuieli",
+            "Venituri + Cheltuieli"
+        ],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta contul 5311?",
+        variante: ["Casa in lei", "Furnizori", "Clienti"],
+        corect: 0
+    },
+    {
+        intrebare: "Care este contul de profit si pierdere?",
+        variante: ["401", "5121", "121"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta contul 401?",
+        variante: ["Clienti", "Furnizori", "Capital social"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta contul 4111?",
+        variante: ["Clienti", "Salariati", "Furnizori"],
+        corect: 0
+    },
+    {
+        intrebare: "Care este contul pentru TVA deductibila?",
+        variante: ["4427", "4423", "4426"],
+        corect: 2
+    },
+    {
+        intrebare: "Care este contul pentru TVA colectata?",
+        variante: ["4427", "4426", "4424"],
+        corect: 0
+    },
+    {
+        intrebare: "Cum cresc conturile de activ?",
+        variante: ["Prin creditare", "Prin debitare", "Prin inchidere"],
+        corect: 1
+    },
+    {
+        intrebare: "Cum cresc conturile de pasiv?",
+        variante: ["Prin debitare", "Prin amortizare", "Prin creditare"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta contul 5121?",
+        variante: [
+            "Conturi la banci in lei",
+            "Casa in lei",
+            "Clienti"
+        ],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta contul 371?",
+        variante: ["Materii prime", "Marfuri", "Produse finite"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta contul 301?",
+        variante: ["Marfuri", "Clienti", "Materii prime"],
+        corect: 2
+    },
+    {
+        intrebare: "Care este formula capitalurilor proprii?",
+        variante: [
+            "Active - Datorii",
+            "Active + Datorii",
+            "Venituri - Cheltuieli"
+        ],
+        corect: 0
+    },
+    {
+        intrebare: "Cand obtine entitatea profit?",
+        variante: [
+            "Cheltuielile depasesc veniturile",
+            "Veniturile depasesc cheltuielile",
+            "Veniturile sunt egale cu cheltuielile"
+        ],
+        corect: 1
+    },
+    {
+        intrebare: "Ce clasa cuprinde conturile de cheltuieli?",
+        variante: ["Clasa 5", "Clasa 7", "Clasa 6"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce clasa cuprinde conturile de venituri?",
+        variante: ["Clasa 7", "Clasa 6", "Clasa 4"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta contul 421?",
+        variante: [
+            "Furnizori",
+            "Personal - salarii datorate",
+            "Clienti"
+        ],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta contul 1012?",
+        variante: [
+            "Rezerve legale",
+            "Profit",
+            "Capital subscris varsat"
+        ],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta contul 1061?",
+        variante: [
+            "Rezerve legale",
+            "Capital social",
+            "Pierderi"
+        ],
+        corect: 0
+    },
+    {
+        intrebare: "Care este egalitatea bilantiera?",
+        variante: [
+            "Active = Venituri",
+            "Active = Capitaluri proprii + Datorii",
+            "Datorii = Cheltuieli"
+        ],
+        corect: 1
+    }
+],
+    fiscalitate: [
+    {
+        intrebare: "Ce reprezinta TVA?",
+        variante: ["Taxa pe valoarea adaugata", "Impozitul pe profit", "Taxa vamala"],
+        corect: 0
+    },
+    {
+        intrebare: "TVA este un impozit direct sau indirect?",
+        variante: ["Direct", "Indirect", "Local"],
+        corect: 1
+    },
+    {
+        intrebare: "Impozitul pe profit este un impozit:",
+        variante: ["Indirect", "Vamal", "Direct"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta ANAF?",
+        variante: [
+            "Agentia Nationala de Administrare Fiscala",
+            "Autoritatea Nationala de Audit Financiar",
+            "Agentia Nationala de Analiza Financiara"
+        ],
+        corect: 0
+    },
+    {
+        intrebare: "Care este cota standard a impozitului pe profit in Romania?",
+        variante: ["10%", "16%", "25%"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta CAS?",
+        variante: ["Impozitul pe venit", "Taxa vamala", "Contributia de asigurari sociale"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta CASS?",
+        variante: [
+            "Contributia de asigurari sociale de sanatate",
+            "Capitalul social",
+            "Contributia pentru pensie"
+        ],
+        corect: 0
+    },
+    {
+        intrebare: "Cum se determina rezultatul contabil?",
+        variante: ["Active - Datorii", "Venituri - Cheltuieli", "Venituri + Cheltuieli"],
+        corect: 1
+    },
+    {
+        intrebare: "Cheltuielile nedeductibile se adauga la rezultatul contabil?",
+        variante: ["Nu", "Doar in cazul pierderii", "Da"],
+        corect: 2
+    },
+    {
+        intrebare: "Veniturile neimpozabile se scad la calculul rezultatului fiscal?",
+        variante: ["Da", "Nu", "Niciodata"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta baza de impozitare?",
+        variante: ["Valoarea impozitului", "Valoarea asupra careia se aplica impozitul", "Totalul datoriilor"],
+        corect: 1
+    },
+    {
+        intrebare: "Accizele sunt impozite:",
+        variante: ["Pe profit", "Pe salarii", "Indirecte"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta evaziunea fiscala?",
+        variante: [
+            "Sustragerea ilegala de la plata obligatiilor fiscale",
+            "Plata anticipata a impozitelor",
+            "Depunerea declaratiilor fiscale"
+        ],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta TVA colectata?",
+        variante: ["TVA aferenta achizitiilor", "TVA aferenta vanzarilor taxabile", "Impozitul pe profit"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta TVA deductibila?",
+        variante: ["TVA aferenta salariilor", "Impozitul pe venit", "TVA aferenta achizitiilor pentru care exista drept de deducere"],
+        corect: 2
+    },
+    {
+        intrebare: "Impozitul pe profit se calculeaza prin aplicarea cotei asupra:",
+        variante: ["Profitului impozabil", "Cifrei de afaceri", "Capitalului social"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta o declaratie fiscala?",
+        variante: ["Un contract bancar", "Un document de raportare fiscala", "Un contract de munca"],
+        corect: 1
+    },
+    {
+        intrebare: "Care dintre urmatoarele este un impozit local?",
+        variante: ["TVA", "Acciza", "Impozitul pe cladiri"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta amortizarea fiscala?",
+        variante: [
+            "Recuperarea fiscala a valorii amortizabile a activelor",
+            "Plata salariilor",
+            "Distribuirea dividendelor"
+        ],
+        corect: 0
+    },
+    {
+        intrebare: "La un profit impozabil de 1000 lei si o cota de 16%, impozitul este:",
+        variante: ["100 lei", "160 lei", "250 lei"],
+        corect: 1
+    }
+],
+
+ finante: [
+    {
+        intrebare: "Ce reprezinta lichiditatea?",
+        variante: ["Capacitatea de plata pe termen scurt", "Profitul anual", "Capitalul social"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta solvabilitatea?",
+        variante: ["Nivelul vanzarilor", "Capacitatea de a acoperi obligatiile financiare", "Valoarea stocurilor"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta ROE?",
+        variante: ["Rata inflatiei", "Rata dobanzii", "Rentabilitatea capitalurilor proprii"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta ROA?",
+        variante: ["Rentabilitatea activelor", "Rentabilitatea vanzarilor", "Rata indatorarii"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta cash flow?",
+        variante: ["Capitalul social", "Fluxul de numerar", "Profitul brut"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta inflatia?",
+        variante: ["Scaderea generala a preturilor", "Cresterea productivitatii", "Cresterea generala a preturilor"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta deflatia?",
+        variante: ["Scaderea generala a preturilor", "Cresterea preturilor", "Cresterea salariilor"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta dividendele?",
+        variante: ["Dobanzi bancare", "Partea din profit distribuita actionarilor", "Impozite"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta o actiune?",
+        variante: ["Un credit bancar", "O taxa", "Un titlu de proprietate"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta o obligatiune?",
+        variante: ["Un titlu de creanta", "Un titlu de proprietate", "Un impozit"],
+        corect: 0
+    },
+    {
+        intrebare: "Care este scopul diversificarii investitiilor?",
+        variante: ["Eliminarea impozitelor", "Reducerea riscului", "Cresterea datoriilor"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta dobanda?",
+        variante: ["Capitalul social", "Valoarea activelor", "Pretul utilizarii capitalului imprumutat"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta VAN?",
+        variante: ["Valoarea actualizata neta", "Valoarea activelor nominale", "Venitul anual net"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta RIR?",
+        variante: ["Rata inflatiei reale", "Rata interna de rentabilitate", "Rata impozitului"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta riscul financiar?",
+        variante: ["Profitul garantat", "Venitul sigur", "Posibilitatea inregistrarii unor pierderi financiare"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta un buget?",
+        variante: ["Un plan al veniturilor si cheltuielilor", "Un contract de munca", "Un credit bancar"],
+        corect: 0
+    },
+    {
+        intrebare: "Cand exista deficit bugetar?",
+        variante: ["Veniturile depasesc cheltuielile", "Cheltuielile depasesc veniturile", "Veniturile sunt egale cu cheltuielile"],
+        corect: 1
+    },
+    {
+        intrebare: "Care este formula lichiditatii curente?",
+        variante: ["Profit / Venituri", "Datorii / Active", "Active circulante / Datorii curente"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta fondul de rulment net?",
+        variante: ["Active circulante - Datorii curente", "Venituri + Cheltuieli", "Profit - Impozit"],
+        corect: 0
+    },
+    {
+        intrebare: "Cat este dobanda simpla pentru 1000 lei la 5% pe un an?",
+        variante: ["100 lei", "50 lei", "500 lei"],
+        corect: 1
+    }
+],
+audit: [
+    {
+        intrebare: "Care este scopul auditului financiar?",
+        variante: ["Calcularea salariilor", "Exprimarea unei opinii asupra situatiilor financiare", "Maximizarea profitului"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta ISA?",
+        variante: ["Indicatori de solvabilitate", "Standarde contabile nationale", "Standarde Internationale de Audit"],
+        corect: 2
+    },
+    {
+        intrebare: "Cine intocmeste situatiile financiare?",
+        variante: ["Conducerea entitatii", "Auditorul extern", "Clientii"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta probele de audit?",
+        variante: ["Impozitele platite", "Informatiile utilizate pentru formularea opiniei", "Salariile auditorilor"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce trebuie sa respecte auditorul extern?",
+        variante: ["Interesele clientilor", "Obiectivele comerciale", "Principiul independentei"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta pragul de semnificatie?",
+        variante: ["Nivelul relevant al denaturarilor", "Valoarea capitalului social", "Onorariul auditorului"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta riscul de detectare?",
+        variante: ["Riscul de faliment", "Riscul ca auditorul sa nu identifice o denaturare semnificativa", "Riscul de inflatie"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta frauda?",
+        variante: ["O eroare neintentionata", "O estimare contabila", "O actiune intentionata de inselare"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta o eroare contabila?",
+        variante: ["O denaturare neintentionata", "O frauda intentionata", "Un profit suplimentar"],
+        corect: 0
+    },
+    {
+        intrebare: "Care este scopul controlului intern?",
+        variante: ["Eliminarea contabilitatii", "Gestionarea riscurilor si atingerea obiectivelor", "Cresterea impozitelor"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta esantionarea in audit?",
+        variante: ["Verificarea salariilor", "Calcularea profitului", "Selectarea unei parti din populatia verificata"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta inspectia in audit?",
+        variante: ["Examinarea documentelor sau activelor", "Calcularea impozitelor", "Intocmirea bugetului"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta confirmarea externa?",
+        variante: ["O declaratie a auditorului", "Un raspuns obtinut direct de la un tert", "Un raport de marketing"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce document contine opinia auditorului?",
+        variante: ["Registrul de casa", "Factura fiscala", "Raportul de audit"],
+        corect: 2
+    },
+    {
+        intrebare: "Cand se emite o opinie nemodificata?",
+        variante: ["Cand situatiile financiare sunt conforme sub toate aspectele semnificative", "Cand exista fraude semnificative generalizate", "Cand lipsesc toate probele"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta scepticismul profesional?",
+        variante: ["Acceptarea tuturor informatiilor", "O atitudine critica fata de probe", "Refuzul verificarii documentelor"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce presupune confidentialitatea in audit?",
+        variante: ["Publicarea tuturor documentelor", "Transmiterea datelor concurentilor", "Protejarea informatiilor obtinute"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta riscul inerent?",
+        variante: ["Susceptibilitatea la denaturare inainte de controale", "Riscul de inflatie", "Riscul de schimb valutar"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta recalcularea in audit?",
+        variante: ["Intocmirea facturilor", "Verificarea exactitatii matematice", "Stabilirea salariilor"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce nivel de asigurare ofera auditul financiar?",
+        variante: ["Asigurare absoluta", "Nicio asigurare", "Asigurare rezonabila"],
+        corect: 2
+    }
+],
+bancare: [
+    {
+        intrebare: "Care este activitatea principala a unei banci comerciale?",
+        variante: ["Productia de bunuri", "Atragerea depozitelor si acordarea creditelor", "Colectarea impozitelor"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta BNR?",
+        variante: ["Banca Nationala a Romaniei", "Banca Nationala de Rezerve", "Biroul National de Raportare"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta un depozit bancar?",
+        variante: ["Un impozit", "Un credit", "O suma de bani depusa la banca"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta DAE?",
+        variante: ["Dobanda anuala efectiva", "Datoria anuala estimata", "Depozitul anual efectiv"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta un credit ipotecar?",
+        variante: ["Un depozit bancar", "Un credit garantat prin ipoteca", "Un card de debit"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta IRCC?",
+        variante: ["Un impozit bancar", "Un comision de administrare", "Indicele de referinta pentru creditele consumatorilor"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta dobanda fixa?",
+        variante: ["Dobanda constanta in perioada stabilita contractual", "Dobanda care se modifica zilnic", "Dobanda inexistenta"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta dobanda variabila?",
+        variante: ["Dobanda care nu se modifica", "Dobanda care se poate modifica", "Un comision bancar"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta LTV?",
+        variante: ["Rata inflatiei", "Rata profitului", "Raportul dintre credit si valoarea garantiei"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta riscul de credit?",
+        variante: ["Riscul de nerambursare a creditului", "Riscul de crestere a salariilor", "Riscul de crestere a depozitelor"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce permite un card de debit?",
+        variante: ["Emiterea de actiuni", "Utilizarea fondurilor disponibile in cont", "Calcularea impozitului"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce permite un card de credit?",
+        variante: ["Deschiderea unei firme", "Emiterea de obligatiuni", "Utilizarea unei limite de credit"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta IBAN?",
+        variante: ["Codul international al contului bancar", "Un tip de credit", "Un indicator de rentabilitate"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta overdraft-ul?",
+        variante: ["Un depozit la termen", "O facilitate de descoperit de cont", "Un impozit"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta scadenta unui credit?",
+        variante: ["Data acordarii creditului", "Data deschiderii contului", "Data la care plata devine exigibila"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta principalul unui credit?",
+        variante: ["Capitalul imprumutat", "Dobanda", "Comisionul bancar"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce reprezinta bonitatea clientului?",
+        variante: ["Numarul de carduri", "Capacitatea si credibilitatea financiara a clientului", "Valoarea impozitelor"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta internet banking?",
+        variante: ["Un credit ipotecar", "Un depozit la termen", "Accesarea serviciilor bancare online"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta rambursarea anticipata?",
+        variante: ["Rambursarea creditului inainte de termen", "Amanarea ratelor", "Majorarea creditului"],
+        corect: 0
+    },
+    {
+        intrebare: "Care este obiectivul fundamental al BNR?",
+        variante: ["Maximizarea profitului bancilor", "Asigurarea si mentinerea stabilitatii preturilor", "Acordarea creditelor populatiei"],
+        corect: 1
+    }
+],
+informatica: [
+    {
+        intrebare: "Ce limbaj defineste structura unei pagini web?",
+        variante: ["HTML", "CSS", "SQL"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce limbaj este utilizat pentru stilizarea paginilor web?",
+        variante: ["HTML", "CSS", "SQL"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce limbaj permite interactivitatea unei pagini web?",
+        variante: ["HTML", "CSS", "JavaScript"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce reprezinta HTML?",
+        variante: ["HyperText Markup Language", "High Technology Machine Language", "Hyper Transfer Main Language"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce proprietate CSS modifica culoarea textului?",
+        variante: ["background", "color", "font-size"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce proprietate CSS modifica dimensiunea textului?",
+        variante: ["padding", "margin", "font-size"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce element HTML afiseaza o imagine?",
+        variante: ["img", "div", "p"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce element HTML creeaza un buton?",
+        variante: ["section", "button", "span"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce atribut HTML identifica unic un element?",
+        variante: ["class", "style", "id"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce cuvant cheie declara o variabila modificabila in JavaScript?",
+        variante: ["let", "const", "return"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce instructiune verifica o conditie?",
+        variante: ["return", "if", "import"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce functie executa repetat codul la un interval stabilit?",
+        variante: ["alert()", "clearInterval()", "setInterval()"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce functie opreste un interval in JavaScript?",
+        variante: ["clearInterval()", "setInterval()", "alert()"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce comanda SQL extrage date dintr-un tabel?",
+        variante: ["DELETE", "SELECT", "INSERT"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce comanda SQL adauga inregistrari?",
+        variante: ["SELECT", "DROP", "INSERT"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce comanda SQL modifica inregistrari existente?",
+        variante: ["UPDATE", "SELECT", "CREATE"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce rol are o cheie primara?",
+        variante: ["Sterge tabelul", "Identifica unic o inregistrare", "Sorteaza automat datele"],
+        corect: 1
+    },
+    {
+        intrebare: "Ce reprezinta Node.js?",
+        variante: ["Un limbaj CSS", "O baza de date", "Un mediu de executie JavaScript"],
+        corect: 2
+    },
+    {
+        intrebare: "Ce metoda HTTP este utilizata pentru obtinerea datelor?",
+        variante: ["GET", "DELETE", "POST"],
+        corect: 0
+    },
+    {
+        intrebare: "Ce platforma permite gazduirea repository-urilor Git?",
+        variante: ["Excel", "GitHub", "PowerPoint"],
+        corect: 1
+    }
+]
+};
+
+let chestionarCurent = "";
+let intrebareCurenta = 0;
+let scorTest = 0; 
+let raspunsuriDate = 0;
+let testFinalizat = false;
+function pornesteCronometru() {
+
+    if (testpornit || timp <= 0) {
+        return;
+    }
+
+    testpornit = true;
+    resetFinny();
+
+    document.getElementById("butonStart").disabled = true;
+
+    clearInterval(cronometru);
+
+    termenFinal = Date.now() + timp * 1000;
+
+    actualizeazaTimp();
+
+    cronometru = setInterval(function () {
+
+        timp = Math.max(
+            0,
+            Math.ceil((termenFinal - Date.now()) / 1000)
+        );
+
+        actualizeazaTimp();
+
+        if (timp <= 0) {
+
+            reactieFinny(false);
+
+            document.getElementById("finnyReactie").src =
+                "./finny timp.png";
+
+            document.getElementById("finnyMesaj").textContent =
+                "Timpul a expirat! Ai facut tot ce ai putut!";
+
+            finalizeazaTest();
+        }
+
+    }, 100);
+} 
+function actualizeazaTimp() {
+
+    let minute = Math.floor(timp / 60);
+    let secunde = timp % 60;
+
+    let afisaj = document.getElementById("timp");
+
+    afisaj.textContent =
+        String(minute).padStart(2, "0") + ":" +
+        String(secunde).padStart(2, "0");
+
+    if (timp <= 15) {
+        afisaj.style.color = "#f87171";
+    } else if (timp <= 60) {
+        afisaj.style.color = "#fbbf24";
+    } else {
+        afisaj.style.color = "#34d399";
+    }
+
+    let baraTimp = document.getElementById("progresTimp");
+
+    baraTimp.style.width = (timp / 120 * 100) + "%";
+    baraTimp.style.background = afisaj.style.color;
+} 
+function verifica(corect) {
+
+    if (timp <= 0) {
+        alert("Timpul a expirat!");
+        return;
+    }
+
+    if (testpornit == false) {
+        alert("Nu ai pornit testul!");
+        return;
+    }
+
+     raspunsuriDate++; 
+    if (corect == true) {
+        scorTest++;
+
+        document.getElementById("rezultat").textContent =
+            "Raspuns corect!";
+
+        reactieFinny(true);
+
+    } else {
+
+        document.getElementById("rezultat").textContent =
+            "Raspuns gresit!";
+
+        reactieFinny(false);
+    }
+
+    document.querySelectorAll("#varianteRaspuns button")
+        .forEach(function(buton) {
+            buton.disabled = true;
+        });
+
+    document.getElementById("butonUrmator").hidden = false;
+}
+
+let astazi = new Date();   
+document.getElementById("dataAstazi").textContent =
+    astazi.toLocaleDateString("ro-RO");
+let clasament = [
+    { nume: "Eu", punctaj: 0 },
+    { nume: "Ana", punctaj: 5 },
+    { nume: "Alex", punctaj: 3 }
+];
+
+function afiseazaClasament() {
+    let lista = document.getElementById("listaClasament");
+
+    lista.innerHTML = "";
+
+    clasament.sort((a, b) => b.punctaj - a.punctaj);
+
+    clasament.forEach(function (utilizator, index) {
+        let rand = document.createElement("tr");
+
+        rand.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${utilizator.nume}</td>
+            <td>${utilizator.punctaj}</td>
+        `;
+
+        lista.appendChild(rand);
+    });
+}
+
+afiseazaClasament();
+document.getElementById("formularLogin").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let email = document.getElementById("emailLogin").value.trim();
+    let parola = document.getElementById("parolaLogin").value;
+
+    if (email == "" || parola == "") {
+        document.getElementById("mesajLogin").textContent =
+            "Completeaza toate campurile!";
+        return;
+    }
+
+    document.getElementById("mesajLogin").textContent =
+        "Datele au fost completate!";
+});
+document.getElementById("formularRegister").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let nume = document.getElementById("numeRegister").value.trim();
+    let email = document.getElementById("emailRegister").value.trim();
+    let parola = document.getElementById("parolaRegister").value;
+    let confirmare = document.getElementById("confirmareParola").value;
+
+    let mesaj = document.getElementById("mesajRegister");
+
+    if (nume == "" || email == "" || parola == "" || confirmare == "") {
+        mesaj.textContent = "Completeaza toate campurile!";
+        return;
+    }
+
+    if (parola.length < 8) {
+        mesaj.textContent = "Parola trebuie sa aiba minimum 8 caractere!";
+        return;
+    }
+
+    if (parola !== confirmare) {
+        mesaj.textContent = "Parolele nu coincid!";
+        return;
+    }
+
+    mesaj.textContent = "Datele sunt valide!";
+});
+function salveazaRezultat() {
+
+    let astazi = new Date();
+
+    let totalIntrebari = chestionare[chestionarCurent].length;
+
+    let rezultat = {
+        data: astazi.toLocaleDateString("ro-RO"),
+        chestionar: chestionarCurent,
+        punctaj: scorTest,
+        total: totalIntrebari,
+        rezultat: "Finalizat"
+    };
+
+    istoric.push(rezultat);
+
+    afiseazaIstoric();
+}
+
+function afiseazaIstoric(rezultate = istoric) {
+
+    let lista = document.getElementById("listaIstoric");
+
+    lista.innerHTML = "";
+
+    document.getElementById("mesajIstoric").textContent =
+        rezultate.length === 0 ? "Nu exista rezultate." : "";
+
+    rezultate.forEach(function (element) {
+
+        let rand = document.createElement("tr");
+
+        rand.innerHTML = `
+            <td>${element.data}</td>
+            <td>${element.chestionar}</td>
+            <td>${element.punctaj}/${element.total}</td> 
+            <td>${element.rezultat}</td>
+        `;
+
+        lista.appendChild(rand);
+    });
+}
+function filtreazaIstoric() {
+
+    let data = document.getElementById("dataSelectata").value;
+
+    if (data == "") {
+        alert("Selecteaza o data!");
+        return;
+    }
+
+    let parti = data.split("-");
+
+    let dataFormatata =
+        parti[2] + "." + parti[1] + "." + parti[0];
+
+    let rezultateFiltrate = istoric.filter(function (element) {
+        return element.data === dataFormatata;
+    });
+    afiseazaIstoric(rezultateFiltrate);
+}
+afiseazaIstoric();
+function alegeChestionar(categorie) {
+
+    clearInterval(cronometru);
+
+    chestionarCurent = categorie;
+    intrebareCurenta = 0;
+    scorTest = 0;
+    raspunsuriDate = 0;
+testFinalizat = false;
+
+document.getElementById("rezultatFinal").hidden = true;
+
+document.querySelectorAll(
+    "#zonaTest > :not(#rezultatFinal)"
+).forEach(function(element) {
+    element.hidden = false;
+}); 
+    testpornit = false;
+    timp = 120;
+
+    document.getElementById("zonaTest").hidden = false;
+
+    document.getElementById("titluChestionar").textContent =
+        "Chestionar de " + categorie;
+
+    actualizeazaTimp();
+    afiseazaIntrebare();
+} 
+function afiseazaIntrebare() {
+
+    let intrebare = chestionare[chestionarCurent][intrebareCurenta];
+ resetFinny(); 
+ document.getElementById("progresIntrebari").style.width =
+    ((intrebareCurenta + 1) /
+    chestionare[chestionarCurent].length * 100) + "%"; 
+  document.getElementById("butonStart").disabled = testpornit;
+
+   document.getElementById("numarIntrebare").textContent =
+    (intrebareCurenta + 1) + "/" +
+    chestionare[chestionarCurent].length;
+
+    document.getElementById("intrebare").textContent =
+        intrebare.intrebare;
+
+    let variante = document.getElementById("varianteRaspuns");
+
+    variante.innerHTML = "";
+
+    intrebare.variante.forEach(function (raspuns, index) {
+
+        let buton = document.createElement("button");
+
+        buton.textContent = raspuns;
+
+        buton.onclick = function () {
+            verifica(index === intrebare.corect);
+        };
+
+        variante.appendChild(buton);
+    });
+actualizeazaTimp();
+   
+    document.getElementById("rezultat").textContent = "";
+    document.getElementById("butonUrmator").hidden = true;
+}
+function urmatoareaIntrebare() {
+
+    intrebareCurenta++;
+
+    if (intrebareCurenta < chestionare[chestionarCurent].length) {
+
+        afiseazaIntrebare();
+
+    } else {
+
+        finalizeazaTest();
+    }
+}
+function finalizeazaTest() {
+
+    if (testFinalizat) return;
+    testFinalizat = true;
+
+    clearInterval(cronometru);
+    testpornit = false;
+
+    let totalIntrebari =
+        chestionare[chestionarCurent].length;
+
+    let procent = Math.round(
+        scorTest / totalIntrebari * 100
+    );
+
+    let gresite = raspunsuriDate - scorTest;
+    let necompletate = totalIntrebari - raspunsuriDate;
+
+    let durata = 120 - timp;
+
+    let minute = Math.floor(durata / 60);
+    let secunde = durata % 60;
+
+    rezolvate++;
+    punctaj += scorTest;
+
+    document.getElementById("rezolvate").textContent =
+        rezolvate;
+
+    document.getElementById("punctaj").textContent =
+        punctaj;
+
+    document.getElementById("procentFinal").textContent =
+        procent + "%";
+
+    document.getElementById("scorFinal").textContent =
+        scorTest + "/" + totalIntrebari;
+
+    document.getElementById("totalCorecte").textContent =
+        scorTest;
+
+    document.getElementById("totalGresite").textContent =
+        gresite;
+
+    document.getElementById("totalNecompletate").textContent =
+        necompletate;
+
+    document.getElementById("durataFinala").textContent =
+        String(minute).padStart(2, "0") + ":" +
+        String(secunde).padStart(2, "0");
+
+    document.getElementById("cercRezultat").style.background =
+        `conic-gradient(
+            #c084fc ${procent}%,
+            #ffffff15 ${procent}%
+        )`;
+
+    document.getElementById("mesajFinal").textContent =
+        procent >= 80
+        ? "Felicitări! Finny este mândru de tine! 🦊"
+        : procent >= 50
+        ? "Foarte bine! Continuă să exersezi! 🦊"
+        : "Nu renunța! Fiecare încercare contează! 🦊";
+
+    document.querySelectorAll(
+        "#zonaTest > :not(#rezultatFinal)"
+    ).forEach(function(element) {
+        element.hidden = true;
+    });
+
+    document.getElementById("rezultatFinal").hidden = false;
+
+    salveazaRezultat();
+    actualizeazaClasament();
+}
+
+function actualizeazaClasament() {
+
+    let utilizator = clasament.find(function(element) {
+        return element.nume === "Eu";
+    });
+
+    utilizator.punctaj = punctaj;
+
+    afiseazaClasament();
+}
+function reactieFinny(corect) {
+
+    const zona = document.getElementById("finnyFeedback");
+    const mesaj = document.getElementById("finnyMesaj");
+    const imagine = document.getElementById("finnyReactie");
+
+    if (!zona || !mesaj || !imagine) return;
+
+    zona.classList.remove("corect", "gresit");
+
+    if (corect) {
+
+        zona.classList.add("corect");
+
+        imagine.src = "./finny-fericit.png";
+
+        mesaj.textContent =
+            "Bravo! Sunt mândru de tine! 🎉";
+
+    } else {
+
+        zona.classList.add("gresit");
+
+       imagine.src = "./finny trist.png"; 
+
+        mesaj.textContent =
+            "Nu renunța! Din greșeli învățăm! 💡";
+    }
+}
+function resetFinny() {
+
+    const zona = document.getElementById("finnyFeedback");
+    const mesaj = document.getElementById("finnyMesaj");
+    const imagine = document.getElementById("finnyReactie");
+
+    if (!zona || !mesaj || !imagine) return;
+
+    zona.classList.remove("corect", "gresit");
+
+    imagine.src = "./finny.png";
+
+    mesaj.textContent =
+        "Concentrează-te! Știu că poți! 🦊";
+}
+const finnyStyles = document.createElement("style");
+finnyStyles.textContent = `
+#zonaTest   {
+    background: linear-gradient(
+        145deg,
+        #38283f,
+        #211d28
+    );
+
+    border-color: #c084fc40;
+}
+
+#butonStart {
+    background: linear-gradient(
+        135deg,
+        #a855f7,
+        #7c3aed
+    );
+}
+
+#varianteRaspuns button {
+    background: #ffffff08;
+    border-color: #c084fc30;
+}
+
+#varianteRaspuns button::before {
+    background: #c084fc20;
+    color: #d8b4fe;
+}
+
+#varianteRaspuns button:hover {
+    background: #c084fc20;
+    border-color: #c084fc;
+}
+
+#numarIntrebare {
+    background: #c084fc20;
+    color: #d8b4fe;
+}
+
+.finny-feedback.corect #finnyMesaj {
+    color: #34d399;
+}
+
+.finny-feedback.gresit #finnyMesaj {
+    color: #fbbf24;
+}
+
+#acasa > .finny-welcome {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 320px;
+}
+
+.finny-mascota {
+    width: 320px;
+    max-width: 40%;
+}
+
+@media (max-width: 700px) {
+    .finny-mascota {
+        max-width: 100%;
+        width: 200px;
+    }
+}
+`;
+document.head.appendChild(finnyStyles);
