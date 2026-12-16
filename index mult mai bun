@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUIZTRACK</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+   <h1 class="logo">
+    <span class="logo-icon">🦊</span>
+    <span class="logo-text">QUIZTRACK</span>
+</h1> 
+    <p>Aplicație de învățare și monitorizare a progresului</p>
+
+    <nav>
+    <button onclick="afiseaza('acasa')">Acasă</button>
+    <button onclick="afiseaza('chestionare')">Chestionare</button>
+    <button onclick="afiseaza('clasament')">Clasament</button>
+    <button onclick="afiseaza('calendar')">Istoric</button>
+
+    <button id="butonLoginNav" onclick="afiseaza('login')">
+        Autentificare
+    </button>
+
+    <button id="butonRegisterNav" onclick="afiseaza('register')">
+        Înregistrare
+    </button>
+
+    <button id="butonLogout" onclick="delogheaza()" hidden>
+        Deconectare
+    </button>
+</nav>
+<h2>Progresul meu</h2>
+<div id="mesajUtilizator">
+    Nu ești autentificat.
+</div>
+    <!-- PAGINA ACASA -->
+
+    <section id="acasa">
+<div class="finny-welcome">
+
+    <div class="finny-text">
+
+        <span class="finny-badge">
+            Partenerul tău de învățare
+        </span>
+
+        <h2>Salut, sunt Finny!</h2>
+
+        <p>
+            Hai să transformăm învățarea
+            într-o aventură!
+        </p>
+
+        <p>
+            Testează-ți cunoștințele,
+            acumulează puncte și urmărește
+            progresul tău.
+        </p>
+
+        <button class="finny-button"
+                onclick="afiseaza('chestionare')">
+            Începe aventura →
+        </button>
+
+    </div>
+
+    <img src="./finny.png"
+     alt="Finny, mascota QUIZTRACK"
+     class="finny-mascota"> 
+</div>
+        <h2>Progresul meu</h2>
+
+        <p>Chestionare rezolvate:
+            <span id="rezolvate">0</span>
+        </p>
+
+        <p>Punctaj total:
+            <span id="punctaj">0</span>
+        </p>
+
+    </section>
+
+    <!-- PAGINA CHESTIONARE -->
+
+    <section id="chestionare" hidden>
+
+        <h2>Chestionare grilă</h2>
+
+        <p>Alege disciplina pe care dorești să o exersezi.</p>
+        <div class="categorii">
+
+            <button class="categorie contabilitate"
+                    onclick="alegeChestionar('contabilitate')">
+
+                <span class="categorie-icon">🧮</span>
+                <strong>Contabilitate</strong>
+                <small>20 întrebări</small>
+                <span class="incepe-test">Începe testul →</span>
+
+            </button>
+
+            <button class="categorie fiscalitate"
+                    onclick="alegeChestionar('fiscalitate')">
+
+                <span class="categorie-icon">🏛️</span>
+                <strong>Fiscalitate</strong>
+                <small>20 întrebări</small>
+                <span class="incepe-test">Începe testul →</span>
+
+            </button>
+
+            <button class="categorie finante"
+                    onclick="alegeChestionar('finante')">
+
+                <span class="categorie-icon">📈</span>
+                <strong>Finanțe</strong>
+                <small>20 întrebări</small>
+                <span class="incepe-test">Începe testul →</span>
+            </button>
+             <button class="categorie audit"
+                    onclick="alegeChestionar('audit')">
+
+                <span class="categorie-icon">🔍</span>
+                <strong>Audit financiar</strong>
+                <small>20 de  întrebări</small>
+    <span class="incepe-test">Începe testul →</span>
+
+</button>
+
+<button class="categorie bancare"
+        onclick="alegeChestionar('bancare')">
+
+    <span class="categorie-icon">🏦</span>
+    <strong>Produse bancare</strong>
+   <small>20 de întrebări</small> 
+    <span class="incepe-test">Începe testul →</span>
+
+</button>
+
+<button class="categorie informatica"
+        onclick="alegeChestionar('informatica')">
+
+    <span class="categorie-icon">💻</span>
+    <strong>Informatică</strong>
+    <small>20 de întrebări</small>
+    <span class="incepe-test">Începe testul →</span>
+</button>
+
+        </div>
+
+        <!-- ZONA TESTULUI -->
+
+        <div id="zonaTest" hidden>
+
+            <h3 id="titluChestionar"></h3>
+
+            <p>Întrebarea:
+                <span id="numarIntrebare">1</span>
+            </p>
+
+            <p>Timp rămas:
+    <span id="timp">02:00</span>
+</p> 
+<div class="progres-container">
+    <div id="progresIntrebari"></div>
+</div>
+
+<div class="progres-container">
+    <div id="progresTimp"></div>
+</div> 
+            <button id="butonStart"
+                    onclick="pornesteCronometru()">
+                Pornește cronometrul
+            </button>
+
+            <p id="intrebare"></p>
+
+            <div id="varianteRaspuns"></div>
+
+            <p id="rezultat"></p>
+<div id="finnyFeedback" class="finny-feedback">
+<img src="./finny.png"
+     alt="Finny"
+     id="finnyReactie">
+    <p id="finnyMesaj">
+        Hai să ne testăm cunoștințele!
+    </p>
+</div>
+            <button id="butonUrmator"
+                    onclick="urmatoareaIntrebare()" hidden>
+                Următoarea întrebare
+            </button>
+<div id="rezultatFinal" hidden>
+
+    <h2>Chestionar finalizat! 🎉</h2>
+
+    <div class="cerc-rezultat" id="cercRezultat">
+        <div class="interior-cerc">
+            <span id="procentFinal">0%</span>
+            <small id="scorFinal">0/20</small>
+        </div>
+    </div>
+
+    <h3 id="mesajFinal"></h3>
+
+    <div class="statistici-finale">
+
+        <div class="statistica corecte">
+            <strong id="totalCorecte">0</strong>
+            <span>Corecte</span>
+        </div>
+
+        <div class="statistica gresite">
+            <strong id="totalGresite">0</strong>
+            <span>Greșite</span>
+        </div>
+
+        <div class="statistica necompletate">
+            <strong id="totalNecompletate">0</strong>
+            <span>Necompletate</span>
+        </div>
+
+        <div class="statistica durata">
+            <strong id="durataFinala">00:00</strong>
+            <span>Durată</span>
+        </div>
+
+    </div>
+
+    <button onclick="alegeChestionar(chestionarCurent)">
+        Încearcă din nou
+    </button>
+
+    <button onclick="afiseaza('clasament')">
+        Vezi clasamentul
+    </button>
+<div id="zonaRevizuire" hidden>
+
+    <h3>Analiza răspunsurilor</h3>
+
+    <p id="rezumatScor"></p>
+
+    <div id="listaRevizuire"></div>
+
+    <button type="button" onclick="alegeAltChestionar()">
+        Alege alt chestionar
+    </button>
+
+</div>
+</div> 
+        </div>
+
+    </section>
+
+    <!-- PAGINA CLASAMENT -->
+
+    <section id="clasament" hidden>
+
+        <h2>Clasament zilnic</h2>
+
+        <p>Compară scorul tău cu ceilalți utilizatori.</p>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Loc</th>
+                    <th>Utilizator</th>
+                    <th>Punctaj</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaClasament"></tbody>
+
+        </table>
+
+    </section>
+
+    <!-- PAGINA ISTORIC -->
+
+    <section id="calendar" hidden>
+
+        <h2>Istoricul rezultatelor</h2>
+
+        <p>Data de astăzi:
+            <span id="dataAstazi"></span>
+        </p>
+
+        <label for="dataSelectata">Alege o dată:</label>
+
+        <input type="date" id="dataSelectata">
+
+        <button onclick="filtreazaIstoric()">
+            Caută
+        </button>
+
+        <button onclick="afiseazaIstoric()">
+            Toate rezultatele
+        </button>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Chestionar</th>
+                    <th>Punctaj</th>
+                    <th>Rezultat</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaIstoric"></tbody>
+
+        </table>
+
+        <p id="mesajIstoric"></p>
+
+    </section>
+
+    <!-- PAGINA AUTENTIFICARE -->
+
+    <section id="login" hidden>
+
+        <h2>Autentificare</h2>
+
+        <p>Conectează-te la contul tău QUIZTRACK.</p>
+
+        <form id="formularLogin">
+
+            <label for="emailLogin">Email:</label>
+
+            <input type="email"
+                   id="emailLogin" required>
+
+            <label for="parolaLogin">Parolă:</label>
+
+            <input type="password"
+                   id="parolaLogin" required>
+
+            <button type="submit">
+                Conectare
+            </button>
+
+        </form>
+
+        <p id="mesajLogin"></p>
+
+        <p>Nu ai un cont?</p>
+
+        <button onclick="afiseaza('register')">
+            Creează un cont
+        </button>
+
+    </section>
+
+    <!-- PAGINA INREGISTRARE -->
+
+    <section id="register" hidden>
+
+        <h2>Înregistrare</h2>
+
+        <p>Creează un cont QUIZTRACK.</p>
+
+        <form id="formularRegister">
+
+            <label for="numeRegister">Nume:</label>
+
+            <input type="text"
+                   id="numeRegister" required>
+
+            <label for="emailRegister">Email:</label>
+
+            <input type="email"
+                   id="emailRegister" required>
+
+            <label for="parolaRegister">Parolă:</label>
+
+            <input type="password"
+                   id="parolaRegister"
+                   minlength="8" required>
+
+            <label for="confirmareParola">
+                Confirmă parola:
+            </label>
+
+            <input type="password"
+                   id="confirmareParola" required>
+
+            <button type="submit">
+                Creează cont
+            </button>
+
+        </form>
+
+        <p id="mesajRegister"></p>
+
+        <p>Ai deja un cont?</p>
+
+        <button onclick="afiseaza('login')">
+            Autentificare
+        </button>
+
+    </section>
+<footer>
+    <h3>QUIZTRACK</h3>
+
+    <p>Learn · Practice · Improve</p>
+
+    <div class="footer-divider"></div>
+
+    <p class="copyright">
+        © 2026 QUIZTRACK |
+        Proiect Dezvoltarea Aplicațiilor Web
+    </p>
+
+    <p class="universitate">
+        Universitatea Româno-Americană
+    </p>
+</footer>
+    <script src="script.js"></script>
+
+</body>
+</html>
